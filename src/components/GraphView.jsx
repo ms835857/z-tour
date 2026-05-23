@@ -369,41 +369,46 @@ export default function GraphView({ setView }) {
     if (fgRef.current) {
       const linkForce = fgRef.current.d3Force('link');
       if (linkForce) {
-        // Set very long distance for center-to-hub links to isolate hubs
+        // Compute hub distance dynamically based on viewport so hubs are not too far off-screen
+        const minDim = Math.min(dimensions.width, dimensions.height);
+        const hubDistance = Math.max(180, Math.min(320, Math.floor(minDim * 0.28)));
+        const childDistance = 36; // tighter child clustering
+
+        // Center-to-hub links use the computed hubDistance; child links stay tight
         linkForce.distance(link => {
-          if (!link || !link.source || !link.target) return 45;
+          if (!link || !link.source || !link.target) return childDistance;
           const s = link.source.id !== undefined ? link.source.id : link.source;
           const t = link.target.id !== undefined ? link.target.id : link.target;
           if (s === 'center' || t === 'center') {
-            return 380; // Push hubs much further out from the center (280 -> 380)
+            return hubDistance;
           }
-          return 45; // Pull child destination nodes closer to their parent hubs (60 -> 45)
+          return childDistance;
         });
 
-        // Set strong pull to lock child destination nodes tightly in their orbital clusters
+        // Adjust link strengths so child nodes remain closely bound while center links are moderately rigid
         linkForce.strength(link => {
           if (!link || !link.source || !link.target) return 0.7;
           const s = link.source.id !== undefined ? link.source.id : link.source;
           const t = link.target.id !== undefined ? link.target.id : link.target;
           if (s === 'center' || t === 'center') {
-            return 0.7; // Standard center-to-hub link rigidity
+            return 0.6;
           }
-          return 1.0; // Strong pull (capped at 1.0 for numerical stability to prevent coordinate explosion)
+          return 0.95;
         });
       }
 
       const chargeForce = fgRef.current.d3Force('charge');
       if (chargeForce) {
-        // Dynamic many-body repulsion: keep hubs isolated, while letting children cluster neatly
+        // Reduce hub repulsion so hubs are visibly closer but still separated
         chargeForce.strength(node => {
           if (!node) return -60;
           if (node.isCenter) return -300;
-          if (node.isHub) return -2500; // Extremely powerful repulsion to keep the 6 hubs far apart!
-          return -60; // Soft repulsion for children to prevent direct overlap
+          if (node.isHub) return -900; // reduced from -2500 to avoid hubs being pushed off-screen
+          return -40; // slightly softer repulsion for children to allow denser clusters
         });
       }
     }
-  }, [graphData]);
+  }, [graphData, dimensions]);
 
   // Reset helper to clear all filters
   const handleClearAllFilters = useCallback(() => {

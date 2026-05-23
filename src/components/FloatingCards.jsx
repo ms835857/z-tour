@@ -29,6 +29,7 @@ function getCardPositions(centerX, centerY, count, vw, vh) {
 
 export default function FloatingCards({ node, fgRef, onClose, getCategoryColor }) {
   const [expandedPkg, setExpandedPkg] = useState(null);
+  const [hoveredCardId, setHoveredCardId] = useState(null);
   const [nodeScreenPos, setNodeScreenPos] = useState({ x: 0, y: 0 });
   const animFrameRef = useRef();
 
@@ -133,8 +134,8 @@ export default function FloatingCards({ node, fgRef, onClose, getCategoryColor }
           return (
             <motion.div
               key={pkg.id}
-              className="absolute z-40 cursor-pointer"
-              style={{ left: pos.x, top: pos.y }}
+              className="absolute cursor-pointer"
+              style={{ left: pos.x, top: pos.y, zIndex: hoveredCardId === pkg.id ? 60 : 40 }}
               initial={{ y: window.innerHeight, opacity: 0, rotate: 8 }}
               animate={{
                 y: 0,
@@ -158,8 +159,10 @@ export default function FloatingCards({ node, fgRef, onClose, getCategoryColor }
                 rotate: 0,
                 y: -5,
                 boxShadow: `0 12px 40px rgba(0,0,0,0.4), 0 0 20px ${accentColor}15`,
-                transition: { duration: 0.2 },
+                transition: { duration: 0.18 },
               }}
+              onHoverStart={() => setHoveredCardId(pkg.id)}
+              onHoverEnd={() => setHoveredCardId(null)}
               whileTap={{ scale: 0.98 }}
               onClick={() => setExpandedPkg(pkg)}
             >
@@ -171,6 +174,7 @@ export default function FloatingCards({ node, fgRef, onClose, getCategoryColor }
                   WebkitBackdropFilter: 'blur(20px) saturate(1.4)',
                   border: '1px solid rgba(255,255,255,0.07)',
                   boxShadow: `0 8px 32px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.04)`,
+                  zIndex: hoveredCardId === pkg.id ? 60 : 40,
                 }}
               >
                 {/* Agent */}
