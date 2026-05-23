@@ -49,7 +49,9 @@ function AmbientMesh() {
 /* ─── Floating subtle particles ─── */
 function FloatingMotes() {
   const motes = useMemo(() => {
-    return Array.from({ length: 35 }, (_, i) => ({
+    const isMobile = typeof window !== 'undefined' ? window.innerWidth < 768 : false;
+    const count = isMobile ? 12 : 35;
+    return Array.from({ length: count }, (_, i) => ({
       id: i,
       x: Math.random() * 100,
       y: Math.random() * 100,
@@ -112,14 +114,14 @@ export default function LandingPage({ setView }) {
           initial={{ y: -30, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ delay: 0.8, duration: 0.6 }}
-          className="flex gap-8 mb-10"
+          className="flex flex-col sm:flex-row gap-4 sm:gap-8 mb-6 sm:mb-10 items-center"
         >
           {[
             { icon: Globe, label: '13 Destinations', color: '#22d3ee' },
             { icon: Compass, label: '3 Categories', color: '#a78bfa' },
             { icon: Sparkles, label: 'Interactive 3D', color: '#fbbf24' },
           ].map(({ icon: Icon, label, color }) => (
-            <div key={label} className="flex items-center gap-2 text-sm">
+            <div key={label} className="flex items-center gap-2 text-sm bg-white/[0.02] sm:bg-transparent px-4 py-2 sm:p-0 rounded-full border border-white/[0.04] sm:border-none">
               <Icon size={16} style={{ color }} />
               <span style={{ color: '#8888a8' }}>{label}</span>
             </div>
@@ -131,7 +133,7 @@ export default function LandingPage({ setView }) {
           initial={{ y: 50, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ delay: 0.2, duration: 0.8, ease: 'easeOut' }}
-          className="glass-panel p-10 md:p-14 rounded-3xl text-center max-w-2xl w-full relative overflow-hidden"
+          className="glass-panel p-6 sm:p-10 md:p-14 rounded-2xl sm:rounded-3xl text-center max-w-2xl w-full relative overflow-hidden"
         >
           {/* Inner gradient sheen */}
           <div
@@ -145,17 +147,17 @@ export default function LandingPage({ setView }) {
             initial={{ scale: 0 }}
             animate={{ scale: 1 }}
             transition={{ delay: 0.5, type: 'spring', stiffness: 200 }}
-            className="w-16 h-16 mx-auto mb-6 rounded-2xl flex items-center justify-center"
+            className="w-12 h-12 sm:w-16 sm:h-16 mx-auto mb-4 sm:mb-6 rounded-xl sm:rounded-2xl flex items-center justify-center"
             style={{
               background: 'linear-gradient(135deg, rgba(34,211,238,0.12), rgba(167,139,250,0.12))',
               border: '1px solid rgba(34,211,238,0.15)',
             }}
           >
-            <Globe size={32} style={{ color: '#22d3ee' }} />
+            <Globe className="w-6 h-6 sm:w-8 sm:h-8" style={{ color: '#22d3ee' }} />
           </motion.div>
 
           <h1
-            className="text-4xl md:text-6xl font-bold mb-4"
+            className="text-3xl sm:text-4xl md:text-6xl font-bold mb-4 leading-tight"
             style={{
               background: 'linear-gradient(135deg, #22d3ee, #a78bfa)',
               WebkitBackgroundClip: 'text',
@@ -165,7 +167,7 @@ export default function LandingPage({ setView }) {
           >
             Explore Pakistan in 3D
           </h1>
-          <p className="text-lg md:text-xl mb-8" style={{ color: '#8888a8' }}>
+          <p className="text-base sm:text-lg md:text-xl mb-6 sm:mb-8" style={{ color: '#8888a8' }}>
             Navigate through an immersive galaxy of destinations.
           </p>
 
@@ -174,7 +176,7 @@ export default function LandingPage({ setView }) {
               onClick={() => setView('graph')}
               whileHover={{ scale: 1.04, y: -2 }}
               whileTap={{ scale: 0.98 }}
-              className="px-8 py-4 rounded-full font-semibold text-lg text-white flex items-center justify-center gap-2 group"
+              className="px-6 py-3.5 sm:px-8 sm:py-4 rounded-full font-semibold text-base sm:text-lg text-white flex items-center justify-center gap-2 group"
               style={{
                 background: 'linear-gradient(135deg, #22d3ee, #a78bfa)',
                 boxShadow: '0 4px 25px rgba(34, 211, 238, 0.2), 0 8px 40px rgba(167, 139, 250, 0.15)',

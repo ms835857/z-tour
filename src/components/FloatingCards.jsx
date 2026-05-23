@@ -27,7 +27,7 @@ function getCardPositions(centerX, centerY, count, vw, vh) {
   return positions;
 }
 
-export default function FloatingCards({ node, fgRef, onClose, getCategoryColor }) {
+export default function FloatingCards({ node, fgRef, onClose, getCategoryColor, isMobile }) {
   const [expandedPkg, setExpandedPkg] = useState(null);
   const [hoveredCardId, setHoveredCardId] = useState(null);
   const [nodeScreenPos, setNodeScreenPos] = useState({ x: 0, y: 0 });
@@ -40,6 +40,8 @@ export default function FloatingCards({ node, fgRef, onClose, getCategoryColor }
 
   // Project 3D node position → 2D screen coordinates
   useEffect(() => {
+    if (isMobile) return; // Skip 3D projection calculations on mobile
+
     function updatePos() {
       if (fgRef.current && node) {
         const coords = fgRef.current.graph2ScreenCoords(node.x, node.y, node.z);
@@ -53,7 +55,7 @@ export default function FloatingCards({ node, fgRef, onClose, getCategoryColor }
     return () => {
       if (animFrameRef.current) cancelAnimationFrame(animFrameRef.current);
     };
-  }, [node, fgRef]);
+  }, [node, fgRef, isMobile]);
 
   const cardPositions = useMemo(() => {
     return getCardPositions(
@@ -67,6 +69,140 @@ export default function FloatingCards({ node, fgRef, onClose, getCategoryColor }
 
   const accentColor = getCategoryColor(node.category);
 
+  if (isMobile) {
+    return (
+      <>
+        {/* Backdrop for click out */}
+        <motion.div
+          className="fixed inset-0 z-35"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          onClick={onClose}
+          style={{ background: 'rgba(12, 13, 20, 0.45)', backdropFilter: 'blur(1px)' }}
+        />
+
+        {/* Carousel Container */}
+        <div className="fixed bottom-4 left-4 right-4 z-40 max-w-full pointer-events-none flex flex-col gap-3">
+          {/* Destination Name Badge - Centered */}
+          <motion.div
+            initial={{ y: 20, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            exit={{ y: 20, opacity: 0 }}
+            className="self-center pointer-events-auto"
+          >
+            <div
+              className="px-4 py-2 rounded-xl text-xs font-semibold text-center flex items-center gap-2"
+              style={{
+                background: 'rgba(26, 27, 46, 0.9)',
+                backdropFilter: 'blur(16px)',
+                border: `1px solid ${accentColor}35`,
+                color: '#e8e8f0',
+                boxShadow: `0 4px 20px rgba(0,0,0,0.35), 0 0 10px ${accentColor}10`,
+              }}
+            >
+              <span style={{ color: accentColor }}>●</span>
+              <span className="font-bold">{node.name}</span>
+              <span className="text-gray-500 font-normal">| {destinationPackages.length} packages</span>
+            </div>
+          </motion.div>
+
+          {/* Cards swipeable horizontal row */}
+          <div className="w-full flex gap-4 overflow-x-auto scrollbar-none snap-x snap-mandatory pointer-events-auto py-2">
+            {destinationPackages.map((pkg, i) => (
+              <motion.div
+                key={pkg.id}
+                className="w-[245px] snap-center flex-shrink-0 cursor-pointer"
+                initial={{ y: 80, opacity: 0 }}
+                animate={{
+                  y: 0,
+                  opacity: 1,
+                  transition: {
+                    type: 'spring',
+                    damping: 20,
+                    stiffness: 140,
+                    delay: 0.05 * i,
+                  },
+                }}
+                exit={{
+                  y: 80,
+                  opacity: 0,
+                  transition: { duration: 0.2 },
+                }}
+                whileTap={{ scale: 0.98 }}
+                onClick={() => setExpandedPkg(pkg)}
+              >
+                <div
+                  className="rounded-2xl p-4 flex flex-col h-full"
+                  style={{
+                    background: 'rgba(26, 27, 46, 0.85)',
+                    backdropFilter: 'blur(20px) saturate(1.4)',
+                    WebkitBackdropFilter: 'blur(20px) saturate(1.4)',
+                    border: '1px solid rgba(255,255,255,0.07)',
+                    boxShadow: `0 8px 24px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.04)`,
+                  }}
+                >
+                  {/* Agent */}
+                  <div className="flex items-center gap-2 mb-2">
+                    <span className="text-base">{pkg.agentLogo}</span>
+                    <span className="text-[11px] font-semibold truncate" style={{ color: '#8888a8' }}>
+                      {pkg.agentName}
+                    </span>
+                  </div>
+
+                  {/* Title */}
+                  <h4 className="text-xs font-bold mb-3 leading-snug line-clamp-2 min-h-[36px]" style={{ color: '#e8e8f0' }}>
+                    {pkg.packageName}
+                  </h4>
+
+                  {/* Divider */}
+                  <div className="h-px mb-3" style={{ background: 'rgba(255,255,255,0.06)' }} />
+
+                  {/* Bottom details info */}
+                  <div className="flex items-end justify-between mt-auto">
+                    <div className="flex flex-col gap-0.5">
+                      <span className="text-[9px] text-gray-500 font-semibold uppercase tracking-wider">Starting at</span>
+                      <span className="text-sm font-extrabold" style={{ color: accentColor }}>
+                        {pkg.price}
+                      </span>
+                    </div>
+
+                    <div className="flex flex-col gap-0.5 items-end">
+                      <div className="flex items-center gap-1 text-[11px]" style={{ color: '#8888a8' }}>
+                        <Clock size={10} className="text-gray-500" />
+                        <span>{pkg.duration.split('/')[0].trim()}</span>
+                      </div>
+                      <div className="flex items-center gap-1 text-[11px] mt-0.5">
+                        <Star size={10} fill="#fbbf24" stroke="#fbbf24" />
+                        <span className="font-bold text-[#fbbf24]">{pkg.rating}</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+
+        {/* Expanded Details Overlay */}
+        <AnimatePresence>
+          {expandedPkg && (
+            <PackageDetail
+              pkg={expandedPkg}
+              destinationName={node.name}
+              destinationCategory={node.category}
+              getCategoryColor={getCategoryColor}
+              onBack={() => setExpandedPkg(null)}
+              onClose={onClose}
+              isMobile={isMobile}
+            />
+          )}
+        </AnimatePresence>
+      </>
+    );
+  }
+
+  // Desktop Floating Cards Fan Layout (default)
   return (
     <>
       {/* Backdrop */}

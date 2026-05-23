@@ -95,7 +95,13 @@ export default function GraphView({ setView }) {
   const [selectedNode, setSelectedNode] = useState(null);
   const [activeHub, setActiveHub] = useState(null);
   const [hoverNode, setHoverNode] = useState(null);
-  const [dimensions, setDimensions] = useState({ width: window.innerWidth, height: window.innerHeight });
+  const [dimensions, setDimensions] = useState({ 
+    width: typeof window !== 'undefined' ? window.innerWidth : 800, 
+    height: typeof window !== 'undefined' ? window.innerHeight : 600 
+  });
+  const [isMobile, setIsMobile] = useState(
+    typeof window !== 'undefined' ? window.innerWidth < 768 : false
+  );
 
   // Basic filters (Category bar)
   const [searchQuery, setSearchQuery] = useState("");
@@ -108,7 +114,10 @@ export default function GraphView({ setView }) {
   const [activeGroupSize, setActiveGroupSize] = useState(1);
 
   useEffect(() => {
-    const handleResize = () => setDimensions({ width: window.innerWidth, height: window.innerHeight });
+    const handleResize = () => {
+      setDimensions({ width: window.innerWidth, height: window.innerHeight });
+      setIsMobile(window.innerWidth < 768);
+    };
     window.addEventListener('resize', handleResize);
     return () => window.removeEventListener('resize', handleResize);
   }, []);
@@ -514,7 +523,7 @@ export default function GraphView({ setView }) {
       texture.needsUpdate = true;
       const spriteMaterial = new THREE.SpriteMaterial({ map: texture, transparent: true });
       const sprite = new THREE.Sprite(spriteMaterial);
-      const scale = isHovered ? 45 : 40;
+      const scale = isMobile ? (isHovered ? 30 : 26) : (isHovered ? 45 : 40);
       sprite.scale.set(scale, scale, 1);
       node.__spriteMat = spriteMaterial;
       return sprite;
@@ -589,14 +598,14 @@ export default function GraphView({ setView }) {
     const spriteMaterial = new THREE.SpriteMaterial({ map: texture, transparent: true });
     const sprite = new THREE.Sprite(spriteMaterial);
 
-    const scaleFactor = isHovered ? 28 : 24;
+    const scaleFactor = isMobile ? (isHovered ? 18 : 15) : (isHovered ? 28 : 24);
     sprite.scale.set(scaleFactor, scaleFactor, 1);
 
     node.__spriteMat = spriteMaterial;
     node.__spriteCanvas = canvas;
 
     return sprite;
-  }, [isNodeVisible, getCategoryColor, hoverNode]);
+  }, [isNodeVisible, getCategoryColor, hoverNode, isMobile]);
 
   const linkColor = useCallback((link) => {
     return 'rgba(255,255,255,0.08)';
@@ -617,41 +626,80 @@ export default function GraphView({ setView }) {
     >
       <MidnightBackground />
 
-      {/* Back & Hub State */}
-      <div className="absolute top-4 left-4 z-20 flex gap-4 items-center">
-        <motion.button
-          onClick={() => {
-            if (activeHub) {
-              setActiveHub(null);
-              setSelectedNode(null);
-            } else setView('landing');
-          }}
-          whileHover={{ scale: 1.1 }}
-          whileTap={{ scale: 0.95 }}
-          className="glass-button p-3 rounded-full flex items-center justify-center"
-          style={{ color: '#e8e8f0', width: 48, height: 48 }}
-        >
-          <ArrowLeft size={24} />
-        </motion.button>
+      {/* Back & Hub State Header - Responsive Row */}
+      {!isMobile ? (
+        <>
+          <div className="absolute top-4 left-4 z-20 flex gap-4 items-center">
+            <motion.button
+              onClick={() => {
+                if (activeHub) {
+                  setActiveHub(null);
+                  setSelectedNode(null);
+                } else setView('landing');
+              }}
+              whileHover={{ scale: 1.1 }}
+              whileTap={{ scale: 0.95 }}
+              className="glass-button p-3 rounded-full flex items-center justify-center"
+              style={{ color: '#e8e8f0', width: 48, height: 48 }}
+            >
+              <ArrowLeft size={24} />
+            </motion.button>
 
-        <AnimatePresence>
+            <AnimatePresence>
+              {activeHub && (
+                <motion.div
+                  initial={{ opacity: 0, x: -20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={{ opacity: 0, x: -20 }}
+                  className="glass-panel px-6 py-2 rounded-full font-bold text-lg"
+                  style={{ color: getCategoryColor(activeHub) }}
+                >
+                  {activeHub}
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
+
+          <FilterBar
+            searchQuery={searchQuery} setSearchQuery={setSearchQuery}
+            isMobile={false}
+          />
+        </>
+      ) : (
+        <div className="absolute top-0 left-0 w-full z-20 px-4 pt-4 pb-2 bg-gradient-to-b from-[#12131a]/95 via-[#12131a]/60 to-transparent backdrop-blur-[1px] flex items-center gap-2">
+          <motion.button
+            onClick={() => {
+              if (activeHub) {
+                setActiveHub(null);
+                setSelectedNode(null);
+              } else setView('landing');
+            }}
+            whileTap={{ scale: 0.95 }}
+            className="glass-button p-2 rounded-full flex items-center justify-center flex-shrink-0"
+            style={{ color: '#e8e8f0', width: 38, height: 38 }}
+          >
+            <ArrowLeft size={16} />
+          </motion.button>
+
           {activeHub && (
             <motion.div
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: -20 }}
-              className="glass-panel px-6 py-2 rounded-full font-bold text-lg"
+              initial={{ opacity: 0, scale: 0.8 }}
+              animate={{ opacity: 1, scale: 1 }}
+              className="glass-panel px-3 py-1.5 rounded-full font-bold text-xs flex-shrink-0 truncate max-w-[100px]"
               style={{ color: getCategoryColor(activeHub) }}
             >
               {activeHub}
             </motion.div>
           )}
-        </AnimatePresence>
-      </div>
 
-      <FilterBar
-        searchQuery={searchQuery} setSearchQuery={setSearchQuery}
-      />
+          <div className="flex-grow">
+            <FilterBar
+              searchQuery={searchQuery} setSearchQuery={setSearchQuery}
+              isMobile={true}
+            />
+          </div>
+        </div>
+      )}
 
       <FloatingFilters
         activeProvince={activeProvince}
@@ -663,12 +711,18 @@ export default function GraphView({ setView }) {
         activeGroupSize={activeGroupSize}
         setActiveGroupSize={setActiveGroupSize}
         onClearAll={handleClearAllFilters}
+        isMobile={isMobile}
       />
 
       {/* Counter */}
       <motion.div
         initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}
-        className="absolute bottom-6 left-6 z-20 glass-panel px-5 py-3 rounded-2xl text-sm"
+        className={`absolute z-20 glass-panel px-4 py-2.5 sm:px-5 sm:py-3 rounded-2xl text-xs sm:text-sm ${
+          isMobile 
+            ? 'bottom-4 left-4 max-w-[calc(100%-80px)] text-left' 
+            : 'bottom-6 left-6'
+        }`}
+        style={{ display: selectedNode ? 'none' : 'block' }}
       >
         {activeHub ? (
           <>
@@ -706,7 +760,7 @@ export default function GraphView({ setView }) {
 
       {/* Legend */}
       <AnimatePresence>
-        {!activeHub && (
+        {!activeHub && !isMobile && (
           <motion.div
             initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: 20 }}
             transition={{ delay: 1.2, duration: 0.5 }}
@@ -761,6 +815,7 @@ export default function GraphView({ setView }) {
             fgRef={fgRef}
             onClose={() => setSelectedNode(null)}
             getCategoryColor={getCategoryColor}
+            isMobile={isMobile}
           />
         )}
       </AnimatePresence>

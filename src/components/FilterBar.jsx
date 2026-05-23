@@ -2,7 +2,38 @@ import React from 'react';
 import { Search, X } from 'lucide-react';
 import { motion } from 'framer-motion';
 
-export default function FilterBar({ searchQuery, setSearchQuery }) {
+export default function FilterBar({ searchQuery, setSearchQuery, isMobile }) {
+  if (isMobile) {
+    return (
+      <div className="w-full glass-panel px-3 py-1.5 rounded-xl flex items-center justify-between">
+        <div className="relative w-full">
+          <div className="absolute inset-y-0 left-2.5 flex items-center pointer-events-none" style={{ color: '#8888a8' }}>
+            <Search size={14} />
+          </div>
+          <input
+            type="text"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            placeholder="Search destinations..."
+            className="w-full py-1 pl-8 pr-8 text-xs rounded-lg border border-transparent transition-all duration-300 focus:outline-none bg-white/[0.01]"
+            style={{
+              borderColor: searchQuery ? 'rgba(34, 211, 238, 0.35)' : 'transparent',
+              color: '#e8e8f0',
+            }}
+          />
+          {searchQuery && (
+            <button
+              onClick={() => setSearchQuery("")}
+              className="absolute inset-y-0 right-2 flex items-center text-gray-400 hover:text-cyan-400"
+            >
+              <X size={14} />
+            </button>
+          )}
+        </div>
+      </div>
+    );
+  }
+
   return (
     <motion.div
       initial={{ x: '-50%', y: -50, opacity: 0 }}
