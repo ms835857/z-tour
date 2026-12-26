@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion as Motion, AnimatePresence } from 'framer-motion';
 import { SlidersHorizontal, ChevronLeft, RefreshCw, Users, Map, Wallet, Calendar } from 'lucide-react';
 
 export default function FloatingFilters({
@@ -34,7 +34,7 @@ export default function FloatingFilters({
   ];
 
   return (
-    <motion.div
+    <Motion.div
       initial={false}
       animate={{ x: isOpen ? 0 : -320 }}
       transition={{ type: 'spring', damping: 22, stiffness: 130 }}
@@ -54,7 +54,7 @@ export default function FloatingFilters({
             <SlidersHorizontal size={16} className="text-cyan-400 animate-pulse" />
             <span className="font-bold text-sm text-gray-200">Refine Galaxy</span>
           </div>
-          <motion.button
+          <Motion.button
             onClick={onClearAll}
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
@@ -63,7 +63,7 @@ export default function FloatingFilters({
           >
             <RefreshCw size={11} />
             <span>Reset</span>
-          </motion.button>
+          </Motion.button>
         </div>
 
         <div className="space-y-5">
@@ -200,7 +200,7 @@ export default function FloatingFilters({
 
           {/* Reset All Filters Button at the bottom */}
           <div className="mt-6 pt-4 border-t border-white/5">
-            <motion.button
+            <Motion.button
               onClick={onClearAll}
               whileHover={{ scale: 1.02, backgroundColor: 'rgba(239, 68, 68, 0.15)' }}
               whileTap={{ scale: 0.98 }}
@@ -213,13 +213,13 @@ export default function FloatingFilters({
             >
               <RefreshCw size={13} className="animate-spin-slow" />
               <span>Reset All Filters</span>
-            </motion.button>
+            </Motion.button>
           </div>
         </div>
       </div>
 
       {/* Toggle button on the right edge */}
-      <motion.button
+      <Motion.button
         onClick={() => setIsOpen(!isOpen)}
         whileHover={{ scale: 1.08 }}
         whileTap={{ scale: 0.95 }}
@@ -227,7 +227,7 @@ export default function FloatingFilters({
         style={{ width: 46, height: 46, flexShrink: 0 }}
       >
         {isOpen ? <ChevronLeft size={18} /> : <SlidersHorizontal size={18} />}
-      </motion.button>
-    </motion.div>
+      </Motion.button>
+    </Motion.div>
   );
 }

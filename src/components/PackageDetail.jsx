@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { motion } from 'framer-motion';
+import { motion as Motion } from 'framer-motion';
 import { X, Star, MapPin, Navigation, Mountain, Building2, Landmark, Clock, Users, Gauge, Check } from 'lucide-react';
 
 const categoryIcon = {
@@ -27,7 +27,7 @@ export default function PackageDetail({ pkg, destinationName, destinationCategor
   const CategoryIcon = categoryIcon[destinationCategory] || Landmark;
 
   return (
-    <motion.div
+    <Motion.div
       className="absolute inset-0 z-50 flex items-center justify-center p-6"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
@@ -35,7 +35,7 @@ export default function PackageDetail({ pkg, destinationName, destinationCategor
       onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}
       style={{ background: 'rgba(12, 13, 20, 0.6)', backdropFilter: 'blur(6px)' }}
     >
-      <motion.div
+      <Motion.div
         initial={{ y: 60, opacity: 0, scale: 0.92 }}
         animate={{ y: 0, opacity: 1, scale: 1 }}
         exit={{ y: 40, opacity: 0, scale: 0.95 }}
@@ -51,7 +51,7 @@ export default function PackageDetail({ pkg, destinationName, destinationCategor
       >
         {/* Top Bar */}
         <div className="flex items-center justify-between mb-6">
-          <motion.button
+          <Motion.button
             onClick={onBack}
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
@@ -59,8 +59,8 @@ export default function PackageDetail({ pkg, destinationName, destinationCategor
             style={{ color: '#e8e8f0' }}
           >
             ← Back to packages
-          </motion.button>
-          <motion.button
+          </Motion.button>
+          <Motion.button
             onClick={onClose}
             whileHover={{ scale: 1.1, rotate: 90 }}
             whileTap={{ scale: 0.9 }}
@@ -68,12 +68,12 @@ export default function PackageDetail({ pkg, destinationName, destinationCategor
             style={{ color: '#8888a8' }}
           >
             <X size={18} />
-          </motion.button>
+          </Motion.button>
         </div>
 
         {/* Hero Image */}
         <div className="w-full h-44 mb-5 rounded-2xl overflow-hidden relative" style={{ backgroundColor: 'rgba(255,255,255,0.05)' }}>
-           <img 
+           <img
               src={`https://picsum.photos/seed/${encodeURIComponent(destinationName)}/600/300`}
               alt={destinationName}
               className="w-full h-full object-cover"
@@ -122,18 +122,18 @@ export default function PackageDetail({ pkg, destinationName, destinationCategor
             { icon: Clock, label: pkg.duration, title: 'Duration' },
             { icon: Users, label: pkg.groupSize, title: 'Group' },
             { icon: Gauge, label: pkg.difficulty, title: 'Level', color: difficultyColor[pkg.difficulty] },
-          ].map(({ icon: Icon, label, title, color }) => (
+          ].map((item) => (
             <div
-              key={title}
+              key={item.title}
               className="rounded-xl p-3 text-center"
               style={{
                 backgroundColor: 'rgba(255,255,255,0.03)',
                 border: '1px solid rgba(255,255,255,0.05)',
               }}
             >
-              <Icon size={16} style={{ color: color || '#8888a8', margin: '0 auto 6px' }} />
-              <div className="text-xs font-medium" style={{ color: color || '#e8e8f0' }}>{label}</div>
-              <div className="text-xs mt-1" style={{ color: '#55556a' }}>{title}</div>
+              <item.icon size={16} style={{ color: item.color || '#8888a8', margin: '0 auto 6px' }} />
+              <div className="text-xs font-medium" style={{ color: item.color || '#e8e8f0' }}>{item.label}</div>
+              <div className="text-xs mt-1" style={{ color: '#55556a' }}>{item.title}</div>
             </div>
           ))}
         </div>
@@ -145,7 +145,7 @@ export default function PackageDetail({ pkg, destinationName, destinationCategor
           </h3>
           <div className="space-y-2.5">
             {pkg.highlights.map((h, i) => (
-              <motion.div
+              <Motion.div
                 key={i}
                 initial={{ x: -10, opacity: 0 }}
                 animate={{ x: 0, opacity: 1 }}
@@ -159,7 +159,7 @@ export default function PackageDetail({ pkg, destinationName, destinationCategor
                   <Check size={10} style={{ color: accentColor }} />
                 </div>
                 <span className="text-sm leading-relaxed" style={{ color: '#aaaabc' }}>{h}</span>
-              </motion.div>
+              </Motion.div>
             ))}
           </div>
         </div>
@@ -171,7 +171,7 @@ export default function PackageDetail({ pkg, destinationName, destinationCategor
           </h3>
           <div className="flex flex-wrap gap-2">
             {pkg.includes.map((item, i) => (
-              <motion.span
+              <Motion.span
                 key={i}
                 initial={{ scale: 0.8, opacity: 0 }}
                 animate={{ scale: 1, opacity: 1 }}
@@ -184,7 +184,7 @@ export default function PackageDetail({ pkg, destinationName, destinationCategor
                 }}
               >
                 {item}
-              </motion.span>
+              </Motion.span>
             ))}
           </div>
         </div>
@@ -199,7 +199,7 @@ export default function PackageDetail({ pkg, destinationName, destinationCategor
             <span>View Itinerary</span>
           </button>
 
-          <motion.button
+          <Motion.button
             whileHover={{ scale: 1.02, y: -1 }}
             whileTap={{ scale: 0.98 }}
             className="flex-1 py-3 rounded-xl flex items-center justify-center gap-2 font-bold text-white"
@@ -212,9 +212,9 @@ export default function PackageDetail({ pkg, destinationName, destinationCategor
           >
             <Navigation size={18} />
             <span>Book Now</span>
-          </motion.button>
+          </Motion.button>
         </div>
-      </motion.div>
-    </motion.div>
+      </Motion.div>
+    </Motion.div>
   );
 }

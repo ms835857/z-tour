@@ -1,5 +1,5 @@
 import React, { useState, useMemo, useEffect, useRef } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion as Motion, AnimatePresence } from 'framer-motion';
 import { Star, Clock, Users, X } from 'lucide-react';
 import { packages } from '../data/packages';
 import PackageDetail from './PackageDetail';
@@ -70,7 +70,7 @@ export default function FloatingCards({ node, fgRef, onClose, getCategoryColor }
   return (
     <>
       {/* Backdrop */}
-      <motion.div
+      <Motion.div
         className="absolute inset-0 z-30"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
@@ -80,7 +80,7 @@ export default function FloatingCards({ node, fgRef, onClose, getCategoryColor }
       />
 
       {/* Destination name badge floating near the node */}
-      <motion.div
+      <Motion.div
         className="absolute z-40 pointer-events-none"
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
@@ -108,10 +108,10 @@ export default function FloatingCards({ node, fgRef, onClose, getCategoryColor }
             {destinationPackages.length} packages available
           </div>
         </div>
-      </motion.div>
+      </Motion.div>
 
       {/* Close button */}
-      <motion.button
+      <Motion.button
         className="absolute top-4 right-4 z-50 glass-button p-3 rounded-full"
         initial={{ opacity: 0, scale: 0.8 }}
         animate={{ opacity: 1, scale: 1 }}
@@ -123,7 +123,7 @@ export default function FloatingCards({ node, fgRef, onClose, getCategoryColor }
         style={{ color: '#e8e8f0' }}
       >
         <X size={20} />
-      </motion.button>
+      </Motion.button>
 
       {/* Floating Cards */}
       <AnimatePresence>
@@ -132,7 +132,7 @@ export default function FloatingCards({ node, fgRef, onClose, getCategoryColor }
           if (!pos) return null;
 
           return (
-            <motion.div
+            <Motion.div
               key={pkg.id}
               className="absolute cursor-pointer"
               style={{ left: pos.x, top: pos.y, zIndex: hoveredCardId === pkg.id ? 60 : 40 }}
@@ -216,7 +216,7 @@ export default function FloatingCards({ node, fgRef, onClose, getCategoryColor }
                   <span className="text-xs">{pkg.groupSize}</span>
                 </div>
               </div>
-            </motion.div>
+            </Motion.div>
           );
         })}
       </AnimatePresence>
