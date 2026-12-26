@@ -1,11 +1,11 @@
 import React, { useRef, useState, useMemo, useEffect, useCallback } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion as Motion, AnimatePresence } from 'framer-motion';
 import ForceGraph3D from 'react-force-graph-3d';
 import * as THREE from 'three';
 import { ArrowLeft } from 'lucide-react';
 import { destinations } from '../data/destinations';
 import { packages } from '../data/packages';
-import { getProvince, getLinkageType } from '../data/helpers';
+import { getProvince } from '../data/helpers';
 import FilterBar from './FilterBar';
 import FloatingFilters from './FloatingFilters';
 import FloatingCards from './FloatingCards';
@@ -48,7 +48,7 @@ function MidnightBackground() {
       />
 
       {/* Indigo wash */}
-      <motion.div
+      <Motion.div
         className="absolute rounded-full"
         style={{
           width: '45vw', height: '45vw', maxWidth: 550, maxHeight: 550,
@@ -60,7 +60,7 @@ function MidnightBackground() {
         transition={{ duration: 20, repeat: Infinity, ease: 'easeInOut' }}
       />
       {/* Teal wash */}
-      <motion.div
+      <Motion.div
         className="absolute rounded-full"
         style={{
           width: '35vw', height: '35vw', maxWidth: 450, maxHeight: 450,
@@ -72,7 +72,7 @@ function MidnightBackground() {
         transition={{ duration: 16, repeat: Infinity, ease: 'easeInOut' }}
       />
       {/* Amber hint */}
-      <motion.div
+      <Motion.div
         className="absolute rounded-full"
         style={{
           width: '40vw', height: '40vw', maxWidth: 500, maxHeight: 500,
@@ -247,7 +247,7 @@ export default function GraphView({ setView }) {
     }
   }, [activeHub]);
 
-  const flyToNode = useCallback((nodeId, retries = 10) => {
+  const flyToNode = useCallback(function flyToNode(nodeId, retries = 10) {
     if (!fgRef.current) return;
     const gData = fgRef.current.graphData();
     if (!gData || !gData.nodes) {
@@ -352,7 +352,7 @@ export default function GraphView({ setView }) {
         return { nodes: [], links: [] };
       }
       const related = enrichedDestinations.filter(d => d.hub === activeHub);
-      
+
       // Cull children based on all multi-dimensional filters
       const visibleChildren = related.filter(c => isNodeVisible(c));
       const nodes = [hubNode, ...visibleChildren];
@@ -465,7 +465,7 @@ export default function GraphView({ setView }) {
       bgGrad.addColorStop(0.4, 'rgba(18, 19, 32, 0.98)');
       bgGrad.addColorStop(1, '#0c0d14');
       ctx.fillStyle = bgGrad;
-      
+
       drawOctagon(ctx, cx, cy, octRadius);
       ctx.fill();
       ctx.shadowBlur = 0; // Turn off shadow blur for text to avoid fuzzy fonts
@@ -555,7 +555,7 @@ export default function GraphView({ setView }) {
     ctx.fillStyle = isHovered ? '#ffffff' : colorHex;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    
+
     // Add text shadow to initials for high legibility
     ctx.shadowColor = 'rgba(0, 0, 0, 0.9)';
     ctx.shadowBlur = 8;
@@ -598,16 +598,16 @@ export default function GraphView({ setView }) {
     return sprite;
   }, [isNodeVisible, getCategoryColor, hoverNode]);
 
-  const linkColor = useCallback((link) => {
+  const linkColor = useCallback(() => {
     return 'rgba(255,255,255,0.08)';
   }, []);
 
-  const linkWidth = useCallback((link) => {
+  const linkWidth = useCallback(() => {
     return 1.2;
   }, []);
 
   return (
-    <motion.div
+    <Motion.div
       className="absolute inset-0 w-full h-full"
       style={{ backgroundColor: '#12131a' }}
       initial={{ opacity: 0, scale: 0.95 }}
@@ -619,7 +619,7 @@ export default function GraphView({ setView }) {
 
       {/* Back & Hub State */}
       <div className="absolute top-4 left-4 z-20 flex gap-4 items-center">
-        <motion.button
+        <Motion.button
           onClick={() => {
             if (activeHub) {
               setActiveHub(null);
@@ -632,11 +632,11 @@ export default function GraphView({ setView }) {
           style={{ color: '#e8e8f0', width: 48, height: 48 }}
         >
           <ArrowLeft size={24} />
-        </motion.button>
+        </Motion.button>
 
         <AnimatePresence>
           {activeHub && (
-            <motion.div
+            <Motion.div
               initial={{ opacity: 0, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: -20 }}
@@ -644,7 +644,7 @@ export default function GraphView({ setView }) {
               style={{ color: getCategoryColor(activeHub) }}
             >
               {activeHub}
-            </motion.div>
+            </Motion.div>
           )}
         </AnimatePresence>
       </div>
@@ -666,7 +666,7 @@ export default function GraphView({ setView }) {
       />
 
       {/* Counter */}
-      <motion.div
+      <Motion.div
         initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}
         className="absolute bottom-6 left-6 z-20 glass-panel px-5 py-3 rounded-2xl text-sm"
       >
@@ -702,12 +702,12 @@ export default function GraphView({ setView }) {
             );
           })()
         )}
-      </motion.div>
+      </Motion.div>
 
       {/* Legend */}
       <AnimatePresence>
         {!activeHub && (
-          <motion.div
+          <Motion.div
             initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: 20 }}
             transition={{ delay: 1.2, duration: 0.5 }}
             className="absolute bottom-6 right-6 z-20 glass-panel px-5 py-3 rounded-2xl flex flex-col gap-3 text-xs"
@@ -728,7 +728,7 @@ export default function GraphView({ setView }) {
                 </div>
               ))}
             </div>
-          </motion.div>
+          </Motion.div>
         )}
       </AnimatePresence>
 
@@ -764,6 +764,6 @@ export default function GraphView({ setView }) {
           />
         )}
       </AnimatePresence>
-    </motion.div>
+    </Motion.div>
   );
 }

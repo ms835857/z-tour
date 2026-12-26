@@ -1,10 +1,10 @@
 import React from 'react';
 import { Search, X } from 'lucide-react';
-import { motion } from 'framer-motion';
+import { motion as Motion } from 'framer-motion';
 
 export default function FilterBar({ searchQuery, setSearchQuery }) {
   return (
-    <motion.div
+    <Motion.div
       initial={{ x: '-50%', y: -50, opacity: 0 }}
       animate={{ x: '-50%', y: 0, opacity: 1 }}
       transition={{ delay: 0.3, duration: 0.6, ease: 'easeOut' }}
@@ -35,6 +35,6 @@ export default function FilterBar({ searchQuery, setSearchQuery }) {
           </button>
         )}
       </div>
-    </motion.div>
+    </Motion.div>
   );
 }

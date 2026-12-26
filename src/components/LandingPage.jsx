@@ -1,5 +1,5 @@
-import React, { useMemo } from 'react';
-import { motion } from 'framer-motion';
+import React, { useState } from 'react';
+import { motion as Motion } from 'framer-motion';
 import { Compass, Globe, Sparkles, ArrowRight } from 'lucide-react';
 
 /* ─── Subtle ambient gradient mesh behind the landing card ─── */
@@ -7,7 +7,7 @@ function AmbientMesh() {
   return (
     <div className="absolute inset-0 overflow-hidden pointer-events-none">
       {/* Deep indigo wash — upper left */}
-      <motion.div
+      <Motion.div
         className="absolute rounded-full"
         style={{
           width: '50vw', height: '50vw', maxWidth: 700, maxHeight: 700,
@@ -19,7 +19,7 @@ function AmbientMesh() {
         transition={{ duration: 22, repeat: Infinity, ease: 'easeInOut' }}
       />
       {/* Deep teal wash — right */}
-      <motion.div
+      <Motion.div
         className="absolute rounded-full"
         style={{
           width: '40vw', height: '40vw', maxWidth: 550, maxHeight: 550,
@@ -31,7 +31,7 @@ function AmbientMesh() {
         transition={{ duration: 18, repeat: Infinity, ease: 'easeInOut' }}
       />
       {/* Warm amber hint — bottom */}
-      <motion.div
+      <Motion.div
         className="absolute rounded-full"
         style={{
           width: '45vw', height: '45vw', maxWidth: 600, maxHeight: 600,
@@ -48,7 +48,7 @@ function AmbientMesh() {
 
 /* ─── Floating subtle particles ─── */
 function FloatingMotes() {
-  const motes = useMemo(() => {
+  const [motes] = useState(() => {
     return Array.from({ length: 35 }, (_, i) => ({
       id: i,
       x: Math.random() * 100,
@@ -59,12 +59,12 @@ function FloatingMotes() {
       opacity: Math.random() * 0.2 + 0.05,
       color: ['#22d3ee', '#a78bfa', '#fbbf24', '#6366f1'][Math.floor(Math.random() * 4)],
     }));
-  }, []);
+  });
 
   return (
     <div className="absolute inset-0 overflow-hidden pointer-events-none">
       {motes.map((m) => (
-        <motion.div
+        <Motion.div
           key={m.id}
           className="absolute rounded-full"
           style={{
@@ -94,7 +94,7 @@ function FloatingMotes() {
 
 export default function LandingPage({ setView }) {
   return (
-    <motion.div
+    <Motion.div
       className="absolute inset-0 w-full h-full"
       style={{ backgroundColor: '#12131a' }}
       initial={{ opacity: 0 }}
@@ -108,30 +108,30 @@ export default function LandingPage({ setView }) {
       {/* Hero UI */}
       <div className="h-full w-full flex flex-col items-center justify-center p-6 relative">
         {/* Stats Row */}
-        <motion.div
+        <Motion.div
           initial={{ y: -30, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ delay: 0.8, duration: 0.6 }}
-          className="flex gap-8 mb-10"
+          className="flex flex-wrap justify-center gap-3 sm:gap-8 mb-6 sm:mb-10"
         >
           {[
             { icon: Globe, label: '13 Destinations', color: '#22d3ee' },
             { icon: Compass, label: '3 Categories', color: '#a78bfa' },
             { icon: Sparkles, label: 'Interactive 3D', color: '#fbbf24' },
-          ].map(({ icon: Icon, label, color }) => (
-            <div key={label} className="flex items-center gap-2 text-sm">
-              <Icon size={16} style={{ color }} />
-              <span style={{ color: '#8888a8' }}>{label}</span>
+          ].map((item) => (
+            <div key={item.label} className="flex items-center gap-2 text-sm">
+              <item.icon size={16} style={{ color: item.color }} />
+              <span style={{ color: '#8888a8' }}>{item.label}</span>
             </div>
           ))}
-        </motion.div>
+        </Motion.div>
 
         {/* Main Card */}
-        <motion.div
+        <Motion.div
           initial={{ y: 50, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ delay: 0.2, duration: 0.8, ease: 'easeOut' }}
-          className="glass-panel p-10 md:p-14 rounded-3xl text-center max-w-2xl w-full relative overflow-hidden"
+          className="glass-panel p-6 sm:p-10 md:p-14 rounded-3xl text-center max-w-2xl w-full relative overflow-hidden"
         >
           {/* Inner gradient sheen */}
           <div
@@ -141,7 +141,7 @@ export default function LandingPage({ setView }) {
             }}
           />
 
-          <motion.div
+          <Motion.div
             initial={{ scale: 0 }}
             animate={{ scale: 1 }}
             transition={{ delay: 0.5, type: 'spring', stiffness: 200 }}
@@ -152,7 +152,7 @@ export default function LandingPage({ setView }) {
             }}
           >
             <Globe size={32} style={{ color: '#22d3ee' }} />
-          </motion.div>
+          </Motion.div>
 
           <h1
             className="text-4xl md:text-6xl font-bold mb-4"
@@ -170,7 +170,7 @@ export default function LandingPage({ setView }) {
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <motion.button
+            <Motion.button
               onClick={() => setView('graph')}
               whileHover={{ scale: 1.04, y: -2 }}
               whileTap={{ scale: 0.98 }}
@@ -184,11 +184,11 @@ export default function LandingPage({ setView }) {
             >
               <span>Explore Now</span>
               <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform" />
-            </motion.button>
+            </Motion.button>
           </div>
-        </motion.div>
+        </Motion.div>
 
-        <motion.p
+        <Motion.p
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 1.2, duration: 0.8 }}
@@ -196,8 +196,8 @@ export default function LandingPage({ setView }) {
           style={{ color: '#55556a' }}
         >
           Click and drag to explore • Scroll to zoom
-        </motion.p>
+        </Motion.p>
       </div>
-    </motion.div>
+    </Motion.div>
   );
 }

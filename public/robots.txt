@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /z-tour/
+Sitemap: https://ms835857.github.io/z-tour/sitemap.xml
