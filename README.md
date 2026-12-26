@@ -1,16 +1,21 @@
-# React + Vite
+# Z-Tour · Explore Pakistan in 3D
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+[Open the travel explorer](https://ms835857.github.io/z-tour/) · [Read the technical walkthrough by Muhammad Saad at Dev_Handyman](https://ms835857.github.io/my-portfolio/z-tour-threejs.html)
 
-Currently, two official plugins are available:
+Z-Tour is a university project that lets visitors browse destinations through an interactive network. The travel packages and prices are examples.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Try a search
 
-## React Compiler
+1. Select a hub to explore its destinations.
+2. Pick a budget and weekend duration. A destination needs one package that meets both requirements.
+3. Narrow the search by group size. Clear the filters to explore again.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## How it works
 
-## Expanding the ESLint configuration
+[GraphView.jsx](src/components/GraphView.jsx) connects React state to a Three.js scene through react-force-graph-3d. D3 link and charge forces position the nodes. A node click moves the camera toward the selected destination. Hub nodes remain visible when the destination filters change.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+The [interactive filtering example](https://ms835857.github.io/my-portfolio/z-tour-threejs.html#limit) demonstrates a two-package edge case with fictional prices.
+
+## Run locally
+
+Use Node.js and npm. Install the locked dependencies with `npm ci`, then start the development server with `npm run dev`. Use `npm run build` to create the production build.
