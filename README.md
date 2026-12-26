@@ -19,3 +19,11 @@ The [interactive filtering example](https://ms835857.github.io/my-portfolio/z-to
 ## Run locally
 
 Use Node.js and npm. Install the locked dependencies with `npm ci`, then start the development server with `npm run dev`. Use `npm run build` to create the production build.
+
+## Project guide
+
+[Project brief](PRD.md) · [Run locally](docs/RUNBOOK.md) · [Architecture](docs/ARCHITECTURE.md) · [Review status](PROJECT_STATUS.md)
+
+[Desktop preview](docs/media/desktop.png) · [Phone preview](docs/media/phone.png)
+
+![Choose a hub → Filter packages → Explore a destination](docs/media/workflow.png)

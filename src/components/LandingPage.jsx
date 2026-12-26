@@ -112,7 +112,7 @@ export default function LandingPage({ setView }) {
           initial={{ y: -30, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ delay: 0.8, duration: 0.6 }}
-          className="flex gap-8 mb-10"
+          className="flex flex-wrap justify-center gap-3 sm:gap-8 mb-6 sm:mb-10"
         >
           {[
             { icon: Globe, label: '13 Destinations', color: '#22d3ee' },
@@ -131,7 +131,7 @@ export default function LandingPage({ setView }) {
           initial={{ y: 50, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ delay: 0.2, duration: 0.8, ease: 'easeOut' }}
-          className="glass-panel p-10 md:p-14 rounded-3xl text-center max-w-2xl w-full relative overflow-hidden"
+          className="glass-panel p-6 sm:p-10 md:p-14 rounded-3xl text-center max-w-2xl w-full relative overflow-hidden"
         >
           {/* Inner gradient sheen */}
           <div
