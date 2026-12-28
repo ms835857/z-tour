@@ -8,14 +8,14 @@ export default function FilterBar({ searchQuery, setSearchQuery }) {
       initial={{ x: '-50%', y: -50, opacity: 0 }}
       animate={{ x: '-50%', y: 0, opacity: 1 }}
       transition={{ delay: 0.3, duration: 0.6, ease: 'easeOut' }}
-      className="absolute top-4 left-1/2 z-20 w-[90%] max-w-md glass-panel px-4 py-2.5 rounded-2xl flex items-center justify-between"
+      className="galaxy-search absolute top-4 left-1/2 z-20 w-[90%] max-w-md glass-panel px-4 py-2.5 rounded-2xl flex items-center justify-between"
     >
       <div className="relative w-full">
         <div className="absolute inset-y-0 left-3 flex items-center pointer-events-none" style={{ color: '#8888a8' }}>
           <Search size={18} className="animate-pulse" />
         </div>
         <input
-          type="text"
+          type="text" aria-label="Search destinations"
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
           placeholder="Search galactic destinations..."
@@ -28,7 +28,7 @@ export default function FilterBar({ searchQuery, setSearchQuery }) {
         />
         {searchQuery && (
           <button
-            onClick={() => setSearchQuery("")}
+            aria-label="Clear search" onClick={() => setSearchQuery("")}
             className="absolute inset-y-0 right-3 flex items-center transition-colors text-gray-400 hover:text-cyan-400"
           >
             <X size={16} />

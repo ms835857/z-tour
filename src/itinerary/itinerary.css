@@ -1,0 +1,212 @@
+.schedule {
+  max-width: 1250px;
+  padding: 48px 5% 60px;
+  margin: auto;
+  box-sizing: content-box;
+}
+.scheduleIntro,
+.dayTimes,
+.dayActions,
+.stopRows summary,
+.sleep summary {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.scheduleIntro {
+  justify-content: space-between;
+  margin-bottom: 36px;
+  flex-wrap: wrap;
+}
+.scheduleIntro h1 {
+  font-size: clamp(42px, 5.2vw, 78px);
+  margin: 12px 0;
+}
+.schedule .eyebrow,
+.schedule a:not(.scheduleCta) {
+  color: #125e59;
+}
+.scheduleCta {
+  padding: 15px 21px;
+  color: white;
+  background: #113638;
+  border-radius: 40px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.scheduleCta:hover {
+  background: #125e59;
+}
+.dayGrid {
+  display: grid;
+  grid-template-columns: minmax(245px, 28%) 1fr;
+  gap: 5%;
+}
+.dayGrid nav {
+  position: sticky;
+  top: 16px;
+  align-self: start;
+}
+.zt .dayGrid nav a {
+  width: 100%;
+  padding: 15px 12px;
+  gap: 18px;
+  border-bottom: 1px solid #cfdbcf;
+  font-weight: 600;
+  font-size: 15px;
+}
+.dayGrid nav b {
+  color: #6b766e;
+  font-size: 14px;
+}
+.dayGrid nav small {
+  display: block;
+  font-weight: 400;
+  margin-top: 4px;
+}
+.zt .dayGrid nav [aria-current] {
+  background: #134445;
+  color: white;
+  border-radius: 8px;
+}
+.dayGrid [aria-current] b {
+  color: #ffce7d;
+}
+.dayGrid article {
+  min-width: 0;
+}
+.dayImage {
+  position: relative;
+  background: #153537;
+  color: #fff;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 12px;
+}
+.dayImage > img,
+.dayImage:after {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+.dayImage:after {
+  content: '';
+  background: linear-gradient(transparent 8%, #001e249c 68%, #031d22e0);
+}
+.dayImage > div {
+  padding: clamp(135px, 17vw, 240px) 5% 34px;
+}
+.dayImage h2 {
+  font-size: clamp(32px, 4vw, 60px);
+  margin-top: 9px;
+}
+.dayImage span {
+  color: #ffe2ac;
+  font-weight: bold;
+}
+.dayTimes {
+  justify-content: space-between;
+  border-bottom: 1px solid #b0c8be;
+  margin-bottom: 22px;
+  padding: 25px 0;
+  font-size: 14px;
+}
+.dayTimes b {
+  display: block;
+  font-size: 17px;
+}
+.dayActions {
+  flex-wrap: wrap;
+  margin: 24px 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+.planBody h3 {
+  font:
+    normal 27px Georgia,
+    serif;
+  margin: 24px 0 12px;
+}
+.planBody p {
+  color: #425656;
+  line-height: 1.65;
+  margin: 10px 0;
+}
+.stopRows details {
+  border-top: 1px solid #bdcec7;
+}
+.stopRows summary,
+.sleep summary {
+  padding: 16px 0;
+  font-weight: 600;
+  list-style: none;
+}
+.stopRows summary:after,
+.sleep summary:after {
+  content: '+';
+}
+.stopRows details[open] summary:after,
+.sleep[open] summary:after {
+  content: '−';
+}
+.stopRows small,
+.sleep summary:after {
+  margin-left: auto;
+  font-weight: 400;
+}
+.planBody details a {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 18px;
+}
+.sleep {
+  background: #e4ebe3;
+  padding: 0 18px;
+  display: flow-root;
+}
+.schedule footer {
+  padding-top: 22px;
+  border-top: 1px solid #b0c8be;
+  margin-top: 20px;
+  font-size: 14px;
+}
+@media (max-width: 800px) {
+  .schedule {
+    padding-top: 26px;
+  }
+  .dayGrid {
+    display: block;
+  }
+  .dayGrid nav {
+    position: static;
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 16px;
+  }
+  .zt .dayGrid nav a {
+    padding: 12px 0;
+    justify-content: center;
+  }
+  .dayGrid nav span {
+    display: none;
+  }
+  .dayTimes b {
+    font-size: 14px;
+  }
+  .dayTimes {
+    font-size: 12px;
+  }
+  .dayGrid nav b {
+    font-size: 13px;
+  }
+  .stopRows summary {
+    gap: 7px;
+    font-size: 14px;
+  }
+  .stopRows small {
+    text-align: right;
+  }
+}

@@ -1,0 +1,77 @@
+.zt-plan {
+  margin: 12px 0 20px;
+  text-align: start;
+}
+.zt-plan output {
+  display: block;
+  background: #154948;
+  padding: 11px;
+  border-radius: 9px;
+  font-weight: 700;
+  color: #ffe4ad;
+}
+.zt-plan details {
+  border-bottom: 1px solid #ffffff32;
+  padding: 4px 0;
+}
+.zt-plan details[open] {
+  padding-bottom: 14px;
+}
+.zt-plan summary {
+  cursor: pointer;
+  padding: 12px 0;
+  font-weight: 650;
+}
+.zt-plan svg,
+.zt-plan input[type='range'],
+.zt-plan textarea {
+  width: 100%;
+  display: block;
+  accent-color: #ffcb80;
+  margin: 6px 0;
+}
+.zt-plan label {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0;
+}
+.zt-plan label input:not([type='checkbox'], [type='range']),
+.zt-plan select,
+.zt-plan textarea {
+  background: #123e40;
+  color: white;
+  padding: 7px;
+  border: 1px solid #77a9a4;
+  border-radius: 7px;
+  font: 16px system-ui;
+  min-width: 0;
+  max-width: 100%;
+}
+.zt-plan label input:not([type='checkbox'], [type='range']) {
+  flex: 1;
+  width: 40%;
+}
+.zt-plan fieldset {
+  border: 1px solid #ffffff42;
+  border-radius: 10px;
+  margin: 10px 0;
+  min-width: 0;
+}
+.zt-plan input[type='checkbox'] {
+  width: 20px;
+  height: 20px;
+  accent-color: #ffc681;
+}
+.zt-plan a {
+  color: #ffe2ac;
+  text-decoration: underline;
+}
+.sg-panel .zt-plan button {
+  background: #185756;
+  margin: 5px 0;
+}
+.sg-body[dir='rtl'] {
+  text-align: right;
+}

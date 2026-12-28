@@ -1,0 +1,68 @@
+.zt-gallery {
+  margin-bottom: 12px;
+}
+.zt-gallery img,
+.sg-panel .zt-gallery .zt-photo {
+  display: block;
+  width: 100%;
+  border-radius: 10px;
+  padding: 0;
+  cursor: zoom-in;
+}
+.zt-gallery img {
+  object-fit: cover;
+  height: clamp(110px, 18vh, 190px);
+}
+.zt-gallery a {
+  color: inherit;
+  text-decoration: underline;
+}
+.zt-steps {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 5px 0;
+}
+.sg-panel .zt-steps button,
+.zt-gallery dialog button {
+  background: #17494d;
+  color: white;
+  min-width: 38px;
+  font-size: 15px;
+}
+.zt-steps button:last-child:nth-child(3) {
+  margin-left: auto;
+  color: #ffda9c;
+}
+.zt-gallery dialog {
+  width: min(1000px, 96vw);
+  margin: auto;
+  padding: 12px;
+  background: #06272b;
+  color: white;
+  text-align: center;
+  border: 1px solid #33595b;
+  border-radius: 14px;
+}
+.zt-gallery dialog::backdrop {
+  background: #02161bed;
+}
+.zt-gallery dialog img,
+.stage .zt-gallery dialog canvas {
+  position: static;
+  display: block;
+  width: 100%;
+  height: 60dvh;
+  object-fit: contain;
+  touch-action: none;
+  margin: 8px auto;
+  background: linear-gradient(#6399c9, #c4dde4 55%);
+}
+.zt-gallery dialog img {
+  background: #021618;
+}
+@media (max-width: 760px) {
+  .zt-gallery img {
+    height: 116px;
+  }
+}

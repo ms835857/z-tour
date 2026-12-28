@@ -13,7 +13,7 @@ export const destinations = [
     category: "Nature",
     description: "A spectacular mountainous valley in Gilgit-Baltistan featuring the towering Rakaposhi and ancient Baltit Fort.",
     rating: 4.9,
-    links: ["skardu","naran","naran_kaghan","shogran","makli_necropolis","jamrud_fort"]
+    links: ["skardu","naran_kaghan","shogran","makli_necropolis","jamrud_fort"]
   },
   {
     id: "swat",

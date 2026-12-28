@@ -1,0 +1,423 @@
+.zt .mast nav {
+  gap: clamp(14px, 2vw, 36px);
+}
+.zt .mast a {
+  white-space: nowrap;
+}
+.zt .sources {
+  overflow-y: auto;
+  max-height: 85svh;
+}
+.zt .sources a {
+  color: var(--sea);
+}
+.zt .sources button {
+  padding: 8px;
+}
+.zt .front-hero {
+  background:
+    linear-gradient(0deg, #031e23ed, transparent 33%),
+    linear-gradient(90deg, #041a1ed0, #041a1e70 42%, transparent 87%),
+    linear-gradient(180deg, #0b202695, transparent 29%),
+    url('/hunza/attabad.webp') center 56% / cover;
+  background-color: var(--ink);
+}
+.front-hero .heroCopy {
+  padding-block: clamp(42px, 7svh, 100px);
+}
+.front-hero .agency > a {
+  margin-left: auto;
+}
+.front-hero .agency span {
+  color: #ecf1ef;
+}
+.front-estimate {
+  margin-top: 24px;
+}
+.front-estimate a {
+  font-size: 16px;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.front-estimate strong {
+  color: var(--gold);
+  font-size: 21px;
+  letter-spacing: -0.025em;
+}
+.front-estimate p {
+  font-size: 14px;
+  margin-top: 2px;
+}
+.front-hero .actions {
+  margin-top: 30px;
+}
+.front-steps,
+.front-operator,
+.front-terms {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7vw;
+  align-items: start;
+  padding: clamp(54px, 7vw, 138px) 7vw;
+}
+.front-steps .eyebrow,
+.front-store .eyebrow {
+  color: var(--sea);
+}
+.zt :is(.front-steps, .front-store, .front-partner) h2 {
+  font-size: clamp(42px, 4.5vw, 85px);
+  margin: 20px 0;
+}
+.front-steps > div > p:last-child,
+.front-operator > div > p:not(.eyebrow),
+.front-terms p,
+.front-package > div > p:not(.eyebrow),
+.front-partner > div > p:not(.eyebrow) {
+  font-size: clamp(16px, 1.25vw, 21px);
+  color: #415653;
+  line-height: 1.6;
+  max-width: 48ch;
+}
+.zt .front-steps a {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: start;
+  border-top: 1px solid #b7c6bf;
+  width: 100%;
+  padding: 24px 0;
+  gap: 18px;
+}
+.zt .front-steps a:last-child {
+  border-bottom: 1px solid #b7c6bf;
+}
+.zt .front-steps svg {
+  color: var(--sea);
+  margin-top: 4px;
+}
+.front-steps h3,
+.front-terms h3 {
+  font-weight: bold;
+  font-size: 19px;
+  margin-bottom: 6px;
+}
+.front-steps a p {
+  font-size: 15px;
+  color: #415653;
+  max-width: 46ch;
+}
+.zt .front-steps a:hover h3,
+.front-terms a:hover,
+.front-pair a:hover,
+.front-partner a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.front-partner,
+.front-package {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: stretch;
+}
+.front-partner {
+  background: var(--ink);
+  color: white;
+}
+.front-partner img,
+.front-package img {
+  display: block;
+  object-fit: cover;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+.front-partner > div,
+.front-package > div {
+  padding: clamp(44px, 6vw, 120px) 7vw;
+}
+.front-partner .eyebrow,
+.front-partner > div > a {
+  color: var(--gold);
+}
+.front-partner > div > p:not(.eyebrow) {
+  color: #e5eee9;
+}
+.front-partner > div > a,
+.front-terms a,
+.front-pair a {
+  margin-top: 24px;
+  font-size: 15px;
+  font-weight: bold;
+}
+.front-inquiry {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border-radius: 30px;
+  background: var(--gold);
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 600;
+  padding: 15px 22px;
+  margin-top: 24px;
+}
+.front-inquiry:hover {
+  background: #ffdeab;
+}
+.zt .front-message {
+  padding: clamp(20px, 4vw, 36px);
+  border: none;
+}
+.zt .front-message label {
+  display: grid;
+  font-weight: bold;
+  gap: 8px;
+}
+.front-message select {
+  border: 1px solid #9badab;
+  border-radius: 5px;
+  padding: 10px 12px;
+  font-size: 16px;
+  font-weight: 400;
+  width: 100%;
+  min-width: 0;
+}
+.front-draft {
+  background: #f7f6ef;
+  padding: 18px;
+  border-left: 3px solid var(--sea);
+  font-size: 16px;
+  line-height: 1.55;
+}
+.front-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 26px 7vw;
+  font-size: 14px;
+  color: #395d5e;
+}
+.zt .front-foot button:hover {
+  color: var(--sea);
+}
+.front-operator {
+  align-items: center;
+}
+.zt .front-operator h1 {
+  font-size: clamp(52px, 5.45vw, 96px);
+  margin-top: 22px;
+  text-wrap: balance;
+}
+.front-operator .front-inquiry,
+.front-store .front-package .launch {
+  background: var(--ink);
+  color: white;
+}
+.front-operator .front-inquiry:hover,
+.front-store .front-package .launch:hover {
+  background: var(--sea);
+}
+.front-package {
+  background: #e7eee8;
+}
+.front-package figure {
+  position: relative;
+}
+.front-package figcaption {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  position: absolute;
+  bottom: 0;
+  padding: 40px 6% 22px;
+  background: linear-gradient(transparent, #051e2594);
+  width: 100%;
+  color: white;
+  font-size: 14px;
+}
+.front-package > div {
+  padding-left: 5vw;
+}
+.front-package .facts {
+  font-size: 14px;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  margin: 20px 0;
+}
+.zt .front-package .facts span {
+  padding: 0;
+  margin: 0;
+  flex-basis: auto;
+  border: none;
+}
+.front-package .facts svg {
+  color: var(--sea);
+}
+.front-package .front-estimate {
+  margin: 24px 0;
+  border-top: 1px solid #9badab;
+  padding-top: 18px;
+}
+.front-package strong,
+.front-terms a,
+.front-pair a {
+  color: var(--sea);
+}
+.front-pair {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  row-gap: 0;
+}
+.front-terms h3:not(:first-child) {
+  margin-top: 25px;
+}
+.front-terms h2:first-child {
+  margin: 0;
+}
+.front-store .front-foot {
+  border-top: 1px solid #b7c6bf;
+}
+@media (max-width: 940px) {
+  .front-package,
+  .front-partner {
+    grid-template-columns: 42% 58%;
+  }
+  .front-operator,
+  .front-steps,
+  .front-terms {
+    gap: 5vw;
+  }
+  .zt .front-operator h1 {
+    font-size: clamp(45px, 6vw, 55px);
+  }
+  .front-package > div {
+    padding-inline: 5vw;
+  }
+  .front-hero .heroCopy {
+    padding-block: 65px;
+  }
+}
+@media (max-width: 740px) {
+  .front-steps,
+  .front-operator,
+  .front-terms,
+  .front-package,
+  .front-partner {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .front-steps,
+  .front-operator,
+  .front-terms {
+    gap: 32px;
+  }
+  .front-package > div,
+  .front-partner > div {
+    padding-inline: 7vw;
+  }
+  .front-package img,
+  .front-partner img {
+    height: auto;
+    aspect-ratio: 1.65;
+  }
+  .front-steps > div > p:last-child,
+  .front-operator > div > p:not(.eyebrow),
+  .front-terms p,
+  .front-package > div > p:not(.eyebrow),
+  .front-partner > div > p:not(.eyebrow) {
+    max-width: 60ch;
+  }
+  .zt .mast nav {
+    font-size: 13px;
+    gap: 12px;
+  }
+}
+@media (max-width: 620px) {
+  .zt .mast nav {
+    gap: 5px;
+    font-size: clamp(12px, 3.3vw, 14px);
+  }
+  .zt .mast nav a {
+    padding: 12px 0;
+  }
+  .front-hero .agency > a {
+    margin-left: 0;
+  }
+  .front-hero .agency span {
+    margin-left: 0;
+    display: block;
+  }
+  .front-hero .heroCopy {
+    padding-block: 32px;
+  }
+  .zt .front-hero .heroCopy h1 {
+    font-size: clamp(66px, min(20vw, 10svh), 93px);
+  }
+  .front-estimate a {
+    font-size: 14px;
+  }
+  .front-estimate strong {
+    font-size: 18px;
+  }
+  .front-estimate p {
+    font-size: 12px;
+  }
+  .front-hero .actions {
+    gap: 14px;
+    margin-top: 20px;
+  }
+  .front-hero .film {
+    gap: 14px;
+  }
+  .front-hero .agency {
+    font-size: 12px;
+  }
+  .front-hero .agency span {
+    font-size: 12px;
+  }
+  .front-hero .front-estimate {
+    margin-top: 16px;
+  }
+  .front-hero .actions > a:nth-child(2) {
+    min-height: 36px;
+  }
+  .front-hero .heroCopy {
+    background: linear-gradient(90deg, #00141960, transparent);
+  }
+  .front-steps a {
+    gap: 12px;
+  }
+}
+@media (max-width: 365px) {
+  .zt .mast .explorer {
+    padding: 7px;
+  }
+  .front-hero .heroCopy {
+    padding-block: 26px;
+  }
+  .front-inquiry {
+    font-size: 14px;
+    padding-inline: 16px;
+  }
+  .front-store .front-package .launch {
+    padding-inline: 16px;
+  }
+  .front-pair {
+    gap: 0 14px;
+  }
+  .front-pair a {
+    font-size: 14px;
+  }
+}
+.zt .discoveryBar {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px 4vw;
+  color: #ffdb98;
+  padding: 22px;
+  background: #113536;
+  font-weight: bold;
+  font-size: 15px;
+}

@@ -1,0 +1,233 @@
+.catalog {
+  max-width: 1240px;
+  margin: auto;
+  padding: 20px 5% 64px;
+  overflow-wrap: anywhere;
+}
+.catalog nav,
+.cat-actions,
+.cat-row,
+.catalog label span {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.catalog nav {
+  border-bottom: 1px solid #baccbf;
+  margin-bottom: 38px;
+  padding-bottom: 16px;
+}
+.catalog nav a:nth-child(2) {
+  margin-left: auto;
+}
+.catalog h1 {
+  font-size: clamp(44px, 6vw, 84px);
+  margin: 12px 0 18px;
+}
+.catalog h2 {
+  font-size: clamp(27px, 3vw, 38px);
+  margin: 10px 0;
+  line-height: 1.05;
+}
+.catalog h3,
+.catalog summary {
+  font-weight: bold;
+  margin-top: 24px;
+}
+.catalog p,
+.catalog li {
+  color: #415757;
+  margin: 8px 0;
+  line-height: 1.6;
+}
+.catalog li {
+  list-style: disc inside;
+}
+.catalog .cat-label {
+  font: bold 11px/1.6 Arial;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #197266;
+}
+.catalog button,
+.catalog .cat-main,
+.cat-actions a {
+  padding: 10px 16px;
+  border-radius: 28px;
+  border: 1px solid #b6c7bf;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-weight: bold;
+  font-size: 14px;
+}
+.catalog button:disabled {
+  opacity: 0.4;
+}
+.catalog .cat-main,
+.catalog button[aria-pressed='true'],
+.catalog button:enabled:hover,
+.catalog .cat-main:hover {
+  background: #11393b;
+  color: #fff;
+}
+.catalog .cat-main:hover {
+  background: #19625c;
+}
+.cat-actions {
+  margin: 20px 0 4px;
+}
+.cat-grid,
+.cat-detail,
+.cat-filters {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 26px 0;
+}
+.cat-grid article,
+.cat-map,
+.cat-compare {
+  border: 1px solid #d5ded4;
+  background: #fffefa;
+  border-radius: 18px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.cat-grid article b {
+  margin-top: auto;
+  padding-top: 14px;
+}
+.cat-grid article p {
+  font-size: 14px;
+}
+.catalog .cat-row {
+  justify-content: space-between;
+  width: 100%;
+  flex-wrap: nowrap;
+}
+.catalog .cat-heart {
+  padding: 10px;
+}
+.cat-filters {
+  grid-template-columns: 2fr 1fr 1fr 0.85fr 1fr;
+  background: #dfebe4;
+  border-radius: 16px;
+  padding: 20px;
+  gap: 12px;
+}
+.catalog label {
+  font-size: 13px;
+  font-weight: bold;
+  min-width: 0;
+}
+.catalog :is(input, select, textarea) {
+  display: block;
+  padding: 10px;
+  border-radius: 9px;
+  background: white;
+  border: 1px solid #bbcfc6;
+  width: 100%;
+  min-width: 0;
+  font: normal 16px/1.5 Arial;
+  margin: 6px 0;
+}
+.catalog textarea {
+  height: 160px;
+}
+.cat-compare {
+  background: #f7e9cf;
+  margin: 26px 0;
+  padding: 16px;
+}
+.cat-compare .cat-grid {
+  margin: 12px 0 0;
+  width: 100%;
+}
+.cat-compare a,
+.cat-related,
+.catalog nav a,
+.catalog footer a {
+  color: #11645e;
+  font-weight: bold;
+}
+.cat-compare button,
+.cat-related {
+  margin-top: 16px;
+}
+.cat-detail {
+  grid-template-columns: 1.1fr 1fr;
+  gap: 6vw;
+  align-items: start;
+}
+.cat-detail > *,
+.cat-map > * {
+  min-width: 0;
+  width: 100%;
+}
+.cat-map {
+  padding: 0;
+  overflow: hidden;
+}
+.cat-map > div:last-child {
+  padding: 24px;
+}
+.cat-earth {
+  background: #12383e;
+  color: #fff;
+  position: relative;
+}
+.cat-earth span {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  background: #102d32cd;
+  padding: 4px 12px;
+  font-size: 10px;
+}
+.catalog footer {
+  border-top: 1px solid #c6d4ce;
+  padding-top: 24px;
+  margin-top: 36px;
+  color: #426663;
+  font-size: 13px;
+}
+@media (max-width: 950px) {
+  .cat-grid,
+  .cat-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .cat-filters label:first-child {
+    grid-column: 1/-1;
+  }
+}
+@media (max-width: 720px) {
+  .cat-detail,
+  .cat-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cat-map {
+    grid-row: 1;
+  }
+  .cat-earth svg {
+    max-height: 260px;
+    width: 100%;
+  }
+  .catalog nav {
+    font-size: 14px;
+    margin-bottom: 22px;
+  }
+  .cat-detail h1 {
+    font-size: 40px;
+  }
+  .cat-map > div:last-child {
+    padding: 16px;
+  }
+  .catalog .cat-label {
+    font-size: 10px;
+  }
+}

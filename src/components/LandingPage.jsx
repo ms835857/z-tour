@@ -115,8 +115,8 @@ export default function LandingPage({ setView }) {
           className="flex flex-wrap justify-center gap-3 sm:gap-8 mb-6 sm:mb-10"
         >
           {[
-            { icon: Globe, label: '13 Destinations', color: '#22d3ee' },
-            { icon: Compass, label: '3 Categories', color: '#a78bfa' },
+            { icon: Globe, label: '101 Destinations', color: '#22d3ee' },
+            { icon: Compass, label: '6 Hubs', color: '#a78bfa' },
             { icon: Sparkles, label: 'Interactive 3D', color: '#fbbf24' },
           ].map((item) => (
             <div key={item.label} className="flex items-center gap-2 text-sm">
@@ -166,7 +166,7 @@ export default function LandingPage({ setView }) {
             Explore Pakistan in 3D
           </h1>
           <p className="text-lg md:text-xl mb-8" style={{ color: '#8888a8' }}>
-            Navigate through an immersive galaxy of destinations.
+            Explore six galaxy hubs. Prices and agencies are fictional, and the links represent themes rather than roads.
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
@@ -195,7 +195,7 @@ export default function LandingPage({ setView }) {
           className="mt-8 text-sm tracking-widest uppercase"
           style={{ color: '#55556a' }}
         >
-          Click and drag to explore • Scroll to zoom
+          Choose List for the keyboard-friendly version
         </Motion.p>
       </div>
     </Motion.div>

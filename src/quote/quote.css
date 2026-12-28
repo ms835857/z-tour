@@ -1,0 +1,378 @@
+.quotation {
+  max-width: 1190px;
+  padding: 48px 5% 86px;
+  margin: auto;
+  color: var(--ink);
+  --rule: #c6d0c9;
+  --mute: #51625e;
+}
+.qIntro {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 14px;
+  margin-bottom: 32px;
+}
+.qIntro h1 {
+  font-size: clamp(46px, 6vw, 82px);
+}
+.qIntro > p,
+.qIntro > h1 {
+  grid-column: 1;
+}
+.qIntro .eyebrow {
+  color: var(--sea);
+}
+.qIntro p,
+.qLabel,
+.qCounter,
+.qCounter > div + div,
+.quotation summary,
+.qExtra,
+.qPrimary,
+.qActions,
+.qActions button,
+.qReceipt dl > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.qIntro a {
+  font-weight: bold;
+  color: var(--sea);
+}
+.qGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(350px, 1fr);
+  align-items: start;
+  gap: clamp(30px, 6vw, 90px);
+}
+.qSettings section {
+  border-top: 1px solid var(--rule);
+  padding: 28px 0;
+}
+.quotation h2 {
+  font-size: clamp(29px, 3vw, 38px);
+  margin-bottom: 18px;
+}
+.qSettings p,
+.qDialog p,
+.qSettings footer,
+.quotation figcaption {
+  font-size: 14px;
+  color: var(--mute);
+  line-height: 1.6;
+}
+.qSettings p {
+  margin-top: 12px;
+}
+.qSettings footer a,
+.quotation figcaption a {
+  display: inline;
+  text-decoration: underline;
+}
+.qLabel,
+.qCounter,
+.quotation summary,
+.qReceipt dl > div {
+  justify-content: space-between;
+}
+.qCounter {
+  padding: 9px 0;
+}
+.quotation small {
+  display: block;
+  font-size: 13px;
+  color: var(--mute);
+  font-weight: 400;
+}
+.qCounter button {
+  display: grid;
+  place-items: center;
+  border: 1px solid #79928b;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: white;
+}
+.qCounter button:hover:not(:disabled),
+.qActions button:hover {
+  background: #e7eee8;
+}
+.qCounter button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.qCounter output {
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  min-width: 20px;
+  font-weight: bold;
+}
+.qFields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 18px;
+}
+.qFields label {
+  font-size: 14px;
+  font-weight: bold;
+  min-width: 0;
+}
+.qFields select {
+  display: block;
+  border: 1px solid #93aaa0;
+  padding: 11px 8px;
+  font-size: 16px;
+  font-weight: 400;
+  width: 100%;
+  border-radius: 6px;
+  background: white;
+  color: var(--ink);
+  margin-top: 6px;
+}
+.quotation summary {
+  list-style: none;
+  padding: 13px 0;
+  font-weight: bold;
+  color: var(--sea);
+  font-size: 15px;
+}
+.quotation details[open] svg {
+  transform: rotate(180deg);
+}
+.quotation details {
+  margin-top: 12px;
+  border-top: 1px solid var(--rule);
+}
+.quotation details p {
+  margin: 0 0 15px;
+}
+.quotation figure {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.quotation img {
+  width: 45%;
+  border-radius: 6px;
+}
+.quotation figcaption {
+  font-size: 12px;
+}
+.qExtra {
+  cursor: pointer;
+  font-weight: 600;
+  gap: 14px;
+  padding: 10px 0;
+}
+.qExtra input {
+  height: 22px;
+  width: 22px;
+  accent-color: var(--sea);
+  flex: none;
+}
+.qReceipt {
+  position: sticky;
+  top: 16px;
+  border-radius: 12px;
+  background: white;
+  overflow: hidden;
+  box-shadow: 0 7px 24px #0f383010;
+  border: 1px solid #dde3db;
+}
+.qTop,
+.qContents {
+  padding: 24px 26px;
+}
+.qTop {
+  background: var(--ink);
+  color: #fdfbf6;
+  font-size: 14px;
+}
+.qTop strong {
+  display: block;
+  font-weight: 500;
+  font-size: clamp(32px, 4vw, 48px);
+  letter-spacing: -0.045em;
+  line-height: 1.28;
+  margin: 6px 0;
+}
+.qTop p:last-child {
+  color: var(--gold);
+  margin-top: 8px;
+}
+.qLabel {
+  font-size: 15px;
+  margin-bottom: 10px;
+}
+.qLabel button {
+  color: var(--sea);
+  text-decoration: underline;
+  min-height: 36px;
+}
+.qReceipt dl > div {
+  align-items: start;
+  padding: 8px 0;
+  border-top: 1px solid #e0e4dd;
+  font-size: 15px;
+}
+.qReceipt dd {
+  font-weight: bold;
+  font-variant-numeric: tabular-nums;
+}
+.qPending {
+  background: #faf3e2;
+  border-left: 3px solid #d58939;
+  padding: 10px 12px;
+  font-size: 14px;
+  margin: 9px 0 18px;
+}
+.qPending b {
+  display: block;
+}
+.qPrimary {
+  background: var(--sea);
+  width: 100%;
+  color: white;
+  font-weight: bold;
+  justify-content: center;
+  min-height: 49px;
+  padding: 10px;
+  border-radius: 28px;
+}
+.qPrimary:hover {
+  background: var(--ink);
+}
+.qHint,
+.qResult {
+  text-align: center;
+  font-size: 12px;
+  color: var(--mute);
+  margin-top: 9px;
+}
+.qActions {
+  justify-content: space-evenly;
+  gap: 2px;
+  margin-top: 13px;
+}
+.qActions button {
+  flex: 1;
+  flex-direction: column;
+  gap: 5px;
+  padding: 9px 0;
+  border-radius: 8px;
+  font-size: 13px;
+  color: var(--sea);
+  font-weight: bold;
+}
+.qActions svg {
+  width: 19px;
+  height: 19px;
+}
+.qResult {
+  font-size: 14px;
+  color: var(--sea);
+}
+.qResult:empty {
+  margin: 0;
+}
+.qDialog {
+  width: min(510px, 94%);
+  margin: auto;
+  padding: 26px;
+  color: var(--ink);
+  border-radius: 12px;
+  max-height: 92dvh;
+}
+.qDialog::backdrop {
+  background: #0b2424c9;
+}
+.qDialog h2 {
+  padding-right: 30px;
+}
+.qDialog button:first-child {
+  position: absolute;
+  right: 12px;
+  top: 10px;
+  padding: 10px;
+}
+.qDialog textarea {
+  width: 100%;
+  background: #f7f6ef;
+  border: 1px solid var(--rule);
+  padding: 12px;
+  line-height: 1.55;
+  font-size: 16px;
+  margin: 14px 0;
+  resize: vertical;
+  border-radius: 6px;
+}
+.qDialog p:not(:empty) {
+  margin-bottom: 8px;
+}
+.quotation [role='alert'] {
+  color: #8b3600;
+  margin-bottom: 16px;
+  font-weight: bold;
+}
+@media (max-width: 840px) {
+  .quotation {
+    padding-top: 28px;
+  }
+  .qIntro {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    gap: 9px;
+    font-size: 14px;
+    margin-bottom: 20px;
+  }
+  .qGrid {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+  .qReceipt {
+    position: static;
+    display: contents;
+  }
+  .qTop {
+    order: -1;
+    border-radius: 10px;
+    margin-bottom: 22px;
+    padding: 18px 20px;
+  }
+  .qContents {
+    padding: 20px 16px;
+    border-radius: 10px;
+    background: white;
+  }
+  .qSettings section {
+    padding: 21px 0;
+  }
+  .qSettings footer {
+    padding-bottom: 18px;
+  }
+}
+@media (max-width: 540px) {
+  .qFields {
+    grid-template-columns: 1fr;
+  }
+  .qActions button {
+    font-size: 12px;
+  }
+  .qLabel,
+  .qReceipt dl > div {
+    font-size: 14px;
+  }
+  .quotation figure {
+    display: block;
+  }
+  .quotation img {
+    width: 100%;
+    margin-bottom: 6px;
+  }
+}

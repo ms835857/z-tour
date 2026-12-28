@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
+import PackageLinks from './PackageLinks';
 import { motion as Motion } from 'framer-motion';
-import { X, Star, MapPin, Navigation, Mountain, Building2, Landmark, Clock, Users, Gauge, Check } from 'lucide-react';
+import { X, Mountain, Building2, Landmark, Clock, Users, Gauge, Check } from 'lucide-react';
 
 const categoryIcon = {
   Nature: Mountain,
@@ -40,7 +41,7 @@ export default function PackageDetail({ pkg, destinationName, destinationCategor
         animate={{ y: 0, opacity: 1, scale: 1 }}
         exit={{ y: 40, opacity: 0, scale: 0.95 }}
         transition={{ type: 'spring', damping: 22, stiffness: 180 }}
-        className="w-full max-w-lg max-h-[85vh] overflow-y-auto rounded-3xl p-7 relative"
+        role="dialog" aria-label="Sample package details" className="w-full max-w-lg max-h-[82dvh] overflow-y-auto overscroll-contain rounded-3xl p-4 sm:p-7 relative"
         style={{
           background: 'rgba(26, 27, 46, 0.8)',
           backdropFilter: 'blur(28px) saturate(1.5)',
@@ -52,7 +53,7 @@ export default function PackageDetail({ pkg, destinationName, destinationCategor
         {/* Top Bar */}
         <div className="flex items-center justify-between mb-6">
           <Motion.button
-            onClick={onBack}
+            autoFocus onClick={onBack}
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
             className="glass-button px-4 py-2 rounded-xl text-sm flex items-center gap-2"
@@ -61,7 +62,7 @@ export default function PackageDetail({ pkg, destinationName, destinationCategor
             ← Back to packages
           </Motion.button>
           <Motion.button
-            onClick={onClose}
+            aria-label="Close package details" onClick={onClose}
             whileHover={{ scale: 1.1, rotate: 90 }}
             whileTap={{ scale: 0.9 }}
             className="p-2 rounded-full glass-button"
@@ -71,16 +72,7 @@ export default function PackageDetail({ pkg, destinationName, destinationCategor
           </Motion.button>
         </div>
 
-        {/* Hero Image */}
-        <div className="w-full h-44 mb-5 rounded-2xl overflow-hidden relative" style={{ backgroundColor: 'rgba(255,255,255,0.05)' }}>
-           <img
-              src={`https://picsum.photos/seed/${encodeURIComponent(destinationName)}/600/300`}
-              alt={destinationName}
-              className="w-full h-full object-cover"
-           />
-           {/* Subtle gradient overlay to blend */}
-           <div className="absolute inset-0 bg-gradient-to-t from-[rgba(26,27,46,0.8)] to-transparent opacity-80 mix-blend-multiply"></div>
-        </div>
+        <p className="text-sm text-cyan-300 mb-5">University sample · Fictional agency and price. No booking or availability.</p>
 
         {/* Agent & Destination */}
         <div className="flex items-center gap-3 mb-2">
@@ -99,7 +91,7 @@ export default function PackageDetail({ pkg, destinationName, destinationCategor
             <CategoryIcon size={10} />
             {destinationCategory}
           </span>
-          <span className="text-xs" style={{ color: '#55556a' }}>→</span>
+          <span className="text-xs" style={{ color: '#b4b4cc' }}>→</span>
           <span className="text-xs font-medium" style={{ color: '#8888a8' }}>{destinationName}</span>
         </div>
 
@@ -107,13 +99,9 @@ export default function PackageDetail({ pkg, destinationName, destinationCategor
           {pkg.packageName}
         </h2>
 
-        {/* Price + Rating */}
+        {/* Sample price */}
         <div className="flex items-center gap-4 mt-3 mb-6">
           <span className="text-xl font-bold" style={{ color: accentColor }}>{pkg.price}</span>
-          <div className="flex items-center gap-1.5">
-            <Star size={14} fill="#fbbf24" stroke="#fbbf24" />
-            <span className="font-semibold text-sm" style={{ color: '#fbbf24' }}>{pkg.rating}</span>
-          </div>
         </div>
 
         {/* Info Row */}
@@ -133,14 +121,14 @@ export default function PackageDetail({ pkg, destinationName, destinationCategor
             >
               <item.icon size={16} style={{ color: item.color || '#8888a8', margin: '0 auto 6px' }} />
               <div className="text-xs font-medium" style={{ color: item.color || '#e8e8f0' }}>{item.label}</div>
-              <div className="text-xs mt-1" style={{ color: '#55556a' }}>{item.title}</div>
+              <div className="text-xs mt-1" style={{ color: '#b4b4cc' }}>{item.title}</div>
             </div>
           ))}
         </div>
 
         {/* Highlights */}
         <div className="mb-6">
-          <h3 className="text-xs font-semibold uppercase tracking-widest mb-3" style={{ color: '#55556a' }}>
+          <h3 className="text-xs font-semibold uppercase tracking-widest mb-3" style={{ color: '#b4b4cc' }}>
             Highlights
           </h3>
           <div className="space-y-2.5">
@@ -166,7 +154,7 @@ export default function PackageDetail({ pkg, destinationName, destinationCategor
 
         {/* Includes */}
         <div className="mb-8">
-          <h3 className="text-xs font-semibold uppercase tracking-widest mb-3" style={{ color: '#55556a' }}>
+          <h3 className="text-xs font-semibold uppercase tracking-widest mb-3" style={{ color: '#b4b4cc' }}>
             What's Included
           </h3>
           <div className="flex flex-wrap gap-2">
@@ -189,31 +177,8 @@ export default function PackageDetail({ pkg, destinationName, destinationCategor
           </div>
         </div>
 
-        {/* CTA */}
-        <div className="flex gap-3">
-          <button
-            className="glass-button flex-1 py-3 rounded-xl flex items-center justify-center gap-2"
-            style={{ color: '#e8e8f0' }}
-          >
-            <MapPin size={18} />
-            <span>View Itinerary</span>
-          </button>
-
-          <Motion.button
-            whileHover={{ scale: 1.02, y: -1 }}
-            whileTap={{ scale: 0.98 }}
-            className="flex-1 py-3 rounded-xl flex items-center justify-center gap-2 font-bold text-white"
-            style={{
-              background: `linear-gradient(135deg, ${accentColor}, ${accentColor}cc)`,
-              boxShadow: `0 4px 20px ${accentColor}30, 0 0 40px ${accentColor}10`,
-              border: 'none',
-              cursor: 'pointer',
-            }}
-          >
-            <Navigation size={18} />
-            <span>Book Now</span>
-          </Motion.button>
-        </div>
+        <PackageLinks pkg={pkg}/>
+        <a href="#itinerary" className="text-cyan-300 underline mt-4 block text-sm">Explore the separate nine-day Hunza demo</a>
       </Motion.div>
     </Motion.div>
   );
